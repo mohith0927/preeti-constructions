@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://preeti-constructions.netlify.app/sitemap.xml
