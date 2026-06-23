@@ -23,7 +23,9 @@ import AnimatedCounter from '../components/AnimatedCounter'
 import DashboardPreview from '../components/DashboardPreview'
 import ProjectCard from '../components/ProjectCard'
 import SectionHeader from '../components/SectionHeader'
-import { company, reasons } from '../data/siteData'
+import ServicesSection from '../components/ServicesSection'
+import StatsSection from '../components/StatsSection'
+import { company } from '../data/siteData'
 import { fetchDashboardStats, fetchProjects, submitInquiry } from '../services/api'
 
 const extendedStats = [
@@ -33,12 +35,6 @@ const extendedStats = [
   { label: 'Clients Served', value: 18, suffix: '+' },
 ]
 
-const topStats = [
-  { label: 'Projects Completed', value: 24, suffix: '+' },
-  { label: 'Ongoing Projects', value: 8, suffix: '+' },
-  { label: 'Total Projects', value: 32, suffix: '+' },
-  { label: 'Client Count', value: 18, suffix: '+' },
-]
 
 const workflowSteps = [
   { icon: FiClipboard, title: 'Planning', text: 'Scope, site requirements, resources, and schedule are aligned before execution begins.' },
@@ -264,17 +260,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="stats-section">
-        <div className="container stats-grid">
-          {topStats.map((stat) => (
-            <motion.div className="stat-card" key={stat.label} whileHover={{ y: -5 }}>
-              <small>Platform Metric</small>
-              <strong><AnimatedCounter value={stat.value} suffix={stat.suffix} /></strong>
-              <span>{stat.label}</span>
-            </motion.div>
-          ))}
-        </div>
-      </section>
+      <StatsSection />
 
       <section className="section">
         <div className="container">
@@ -291,34 +277,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="section soft-section">
-        <div className="container">
-          <SectionHeader
-            eyebrow="Why Choose Us"
-            title="A construction partner built around quality, safety, and timely delivery"
-            text="PREETI CONSTRUCTIONS combines engineering discipline, practical site supervision, clear communication, and dependable project handover."
-          />
-          <div className="reason-grid">
-            {reasons.map((reason, index) => {
-              const Icon = reason.icon
-              return (
-                <motion.article
-                  className="reason-card"
-                  key={reason.title}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.08 }}
-                >
-                  <Icon />
-                  <h3>{reason.title}</h3>
-                  <p>{reason.text}</p>
-                </motion.article>
-              )
-            })}
-          </div>
-        </div>
-      </section>
+      <ServicesSection />
 
       <section className="section platform-section blueprint-bg">
         <div className="container platform-grid">
