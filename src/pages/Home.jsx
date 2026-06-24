@@ -10,10 +10,8 @@ import {
   FiFileText,
   FiFolder,
   FiLayers,
-  FiMapPin,
   FiSend,
   FiShield,
-  FiStar,
   FiTrendingUp,
   FiUsers,
   FiZap,
@@ -25,7 +23,7 @@ import ProjectCard from '../components/ProjectCard'
 import SectionHeader from '../components/SectionHeader'
 import ServicesSection from '../components/ServicesSection'
 import StatsSection from '../components/StatsSection'
-import { company } from '../data/siteData'
+import TestimonialsSection from '../components/TestimonialsSection'
 import { fetchDashboardStats, fetchProjects, submitInquiry } from '../services/api'
 
 const extendedStats = [
@@ -43,19 +41,6 @@ const workflowSteps = [
   { icon: FiShield, title: 'Quality Inspection', text: 'Work is checked against quality, safety, and project specification standards.' },
   { icon: FiCheckCircle, title: 'Client Approval', text: 'Milestones are reviewed with transparent communication and clear documentation.' },
   { icon: FiFileText, title: 'Project Handover', text: 'Completion records, final checks, and handover details are closed professionally.' },
-]
-
-const testimonials = [
-  { name: 'Mohith Kuruva', location: 'Hyderabad, Telangana', text: 'Preeti Constructions completed our project with professionalism, quality workmanship, and timely delivery.' },
-  { name: 'G. Spandana', location: 'Warangal, Telangana', text: 'The team maintained excellent construction standards and clear communication throughout the project.' },
-  { name: 'K. Sameera', location: 'Bhongir, Telangana', text: 'Professional project management and outstanding attention to quality.' },
-  { name: 'Ravi Kumar', location: 'Hyderabad, Telangana', text: 'The project was completed ahead of schedule and exceeded expectations.' },
-  { name: 'Suresh Reddy', location: 'Karimnagar, Telangana', text: 'Excellent site supervision and high-quality execution.' },
-  { name: 'Lakshmi Devi', location: 'Nalgonda, Telangana', text: 'The team handled every stage professionally and maintained strong safety standards.' },
-  { name: 'Mahesh Goud', location: 'Gajwel, Telangana', text: 'Highly recommended for infrastructure and civil construction projects.' },
-  { name: 'Priya Sharma', location: 'Hyderabad, Telangana', text: 'Outstanding client support and transparent project communication.' },
-  { name: 'Ramesh Naik', location: 'Sangareddy, Telangana', text: 'Strong technical expertise and reliable project delivery.' },
-  { name: 'Anil Kumar', location: 'Medchal, Telangana', text: 'Dependable construction partner with excellent engineering capabilities.' },
 ]
 
 const portalModules = [
@@ -151,8 +136,8 @@ function Home() {
             transition={{ duration: 0.65, ease: 'easeOut' }}
           >
             <span className="eyebrow">Civil + Infrastructure Engineering</span>
-            <h1>PREETI CONSTRUCTIONS builds with precision, accountability, and trust.</h1>
-            <p>{company.platform}</p>
+            <h1>Engineering Strong Foundations for Tomorrow's Infrastructure</h1>
+            <p>PREETI CONSTRUCTIONS specializes in civil construction, infrastructure development, and mechanical works, delivering reliable, safe, and high-quality engineering solutions across Telangana.</p>
             <div className="capability-strip">
               <span><FiZap /> Fast field coordination</span>
               <span><FiShield /> Safety-led execution</span>
@@ -205,8 +190,8 @@ function Home() {
                   <motion.div
                     className="hero-analytics-card"
                     key={item.label}
-                    animate={{ y: [0, index % 2 === 0 ? -5 : 5, 0] }}
-                    transition={{ duration: 4.4, repeat: Infinity, ease: 'easeInOut', delay: index * 0.18 }}
+                    animate={{ y: [0, index % 2 === 0 ? -2 : 2, 0] }}
+                    transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: index * 0.18 }}
                   >
                     <Icon />
                     <strong>{item.value}</strong>
@@ -250,8 +235,8 @@ function Home() {
               </div>
               <motion.div
                 className="completion-ring"
-                animate={{ rotate: [0, 2, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+                animate={{ rotate: [0, 1, 0] }}
+                transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
               >
                 <span>28%</span>
               </motion.div>
@@ -261,6 +246,8 @@ function Home() {
       </section>
 
       <StatsSection />
+
+      <TestimonialsSection />
 
       <section className="section">
         <div className="container">
@@ -416,8 +403,8 @@ function Home() {
                     <motion.div
                       className="client-dashboard-tile"
                       key={module.title}
-                      animate={{ y: [0, index % 2 ? 4 : -4, 0] }}
-                      transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut', delay: index * 0.18 }}
+                      animate={{ y: [0, index % 2 ? 2 : -2, 0] }}
+                      transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: index * 0.18 }}
                     >
                       <Icon />
                       <strong>{module.title}</strong>
@@ -504,32 +491,6 @@ function Home() {
         </div>
       </section>
 
-      <section className="section testimonials-section">
-        <div className="container">
-          <SectionHeader
-            eyebrow="Client Testimonials"
-            title="Trusted by clients across Telangana"
-            text="Reviews from residential, commercial, civil, infrastructure, and mechanical project clients."
-          />
-          <div className="testimonial-carousel" aria-label="Client testimonial carousel">
-            <div className="testimonial-track">
-              {[...testimonials, ...testimonials].map((testimonial, index) => (
-                <article className="testimonial-card" key={`${testimonial.name}-${index}`}>
-                  <div className="star-row" aria-label="5 star rating">
-                    {[1, 2, 3, 4, 5].map((star) => <FiStar key={star} />)}
-                  </div>
-                  <p>"{testimonial.text}"</p>
-                  <div>
-                    <strong>{testimonial.name}</strong>
-                    <span><FiMapPin /> {testimonial.location}</span>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="final-cta-section">
         <div className="container final-cta-inner">
           <div>
@@ -537,9 +498,16 @@ function Home() {
             <h2>Ready to Build Your Next Project?</h2>
             <p>Partner with Preeti Constructions for reliable civil, infrastructure, and mechanical engineering solutions.</p>
           </div>
-          <div className="final-cta-actions">
-            <Link to="/request-quote" className="btn btn-gold">Request Quote <FiArrowRight /></Link>
-            <Link to="/contact" className="btn btn-outline">Contact Us</Link>
+          <div className="final-cta-action-panel">
+            <div className="final-cta-actions">
+              <Link to="/request-quote" className="btn btn-gold">Request Quote <FiArrowRight /></Link>
+              <Link to="/contact" className="btn btn-outline">Contact Us</Link>
+            </div>
+            <div className="final-cta-trust-badges" aria-label="Project delivery commitments">
+              <span><FiCheckCircle /> Quality Assurance</span>
+              <span><FiCheckCircle /> Safety First</span>
+              <span><FiCheckCircle /> Timely Delivery</span>
+            </div>
           </div>
         </div>
       </section>
