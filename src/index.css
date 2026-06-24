@@ -1474,7 +1474,7 @@ h3,
 
 .admin-project-row {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr) 70px 150px 44px 44px;
+  grid-template-columns: 120px minmax(0, 1fr) 70px 112px 150px 44px 44px;
   gap: 16px;
   align-items: center;
   border: 1px solid var(--line);
@@ -1484,10 +1484,11 @@ h3,
 }
 
 .admin-project-row img {
-  width: 96px;
-  height: 72px;
+  width: 120px;
+  height: 120px;
   border-radius: var(--radius);
   object-fit: cover;
+  box-shadow: 0 16px 34px rgba(25, 25, 25, 0.16);
 }
 
 .admin-project-row strong,
@@ -1517,6 +1518,11 @@ h3,
   gap: 12px;
 }
 
+.admin-action-row {
+  align-items: center;
+  justify-content: flex-end;
+}
+
 .admin-filter-row {
   margin-bottom: 20px;
 }
@@ -1529,6 +1535,42 @@ h3,
 .admin-project-row b {
   color: var(--navy);
   text-align: center;
+}
+
+.admin-profile-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  max-width: 320px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius);
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 9px 13px;
+}
+
+.admin-profile-card svg {
+  flex: 0 0 auto;
+  color: var(--gold-2);
+}
+
+.admin-profile-card strong,
+.admin-profile-card span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-profile-card strong {
+  font-size: 0.92rem;
+}
+
+.admin-profile-card span {
+  margin-top: 2px;
+  color: #d7d0c5;
+  font-size: 0.78rem;
 }
 
 .admin-project-row button {
@@ -1551,11 +1593,14 @@ h3,
 
 .inquiry-admin-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 18px;
 }
 
 .inquiry-admin-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: #fbfdff;
@@ -1574,7 +1619,6 @@ h3,
 }
 
 .inquiry-admin-card h3 {
-  margin-top: 14px;
   color: var(--navy);
 }
 
@@ -1582,7 +1626,6 @@ h3,
 .inquiry-admin-card p,
 .inquiry-admin-card small {
   display: block;
-  margin-top: 10px;
   color: var(--muted);
   line-height: 1.65;
 }
@@ -1601,8 +1644,9 @@ h3,
 }
 
 .recent-activity-item {
-  display: grid;
-  gap: 6px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: #fbfdff;
@@ -1621,11 +1665,222 @@ h3,
 }
 
 .recent-activity-item strong {
+  display: block;
+  margin-top: 7px;
   color: var(--navy);
 }
 
 .recent-activity-item small {
+  display: block;
+  margin-top: 6px;
   color: var(--muted);
+}
+
+.admin-chart-panel {
+  overflow: hidden;
+}
+
+.status-chart-wrap {
+  min-height: 320px;
+  border: 1px solid rgba(25, 25, 25, 0.08);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.66), rgba(250, 247, 241, 0.78)),
+    rgba(250, 247, 241, 0.8);
+  padding: 18px 12px 10px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  width: fit-content;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: #171307;
+  padding: 7px 12px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.status-planning {
+  color: #4b3510;
+  background: rgba(242, 184, 75, 0.22);
+  border-color: rgba(242, 184, 75, 0.52);
+}
+
+.status-execution,
+.status-ongoing {
+  color: #103a68;
+  background: rgba(47, 128, 237, 0.16);
+  border-color: rgba(47, 128, 237, 0.34);
+}
+
+.status-completed {
+  color: #173f24;
+  background: rgba(63, 143, 85, 0.18);
+  border-color: rgba(63, 143, 85, 0.36);
+}
+
+.status-delayed {
+  color: #6e2118;
+  background: rgba(217, 74, 58, 0.16);
+  border-color: rgba(217, 74, 58, 0.35);
+}
+
+.admin-search-box {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.admin-search-box svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  color: var(--gold);
+  transform: translateY(-50%);
+}
+
+.admin-search-box input {
+  padding-left: 44px;
+}
+
+.inquiry-detail-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.inquiry-detail-list div {
+  min-width: 0;
+  border: 1px solid rgba(25, 25, 25, 0.08);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.5);
+  padding: 12px;
+}
+
+.inquiry-detail-list dt {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.inquiry-detail-list dd {
+  margin: 5px 0 0;
+  color: var(--charcoal);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.inquiry-status-pill {
+  display: inline-flex;
+  border: 1px solid rgba(25, 25, 25, 0.1);
+  border-radius: 999px;
+  padding: 5px 9px;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.inquiry-status-new {
+  color: #4b3510;
+  background: rgba(242, 184, 75, 0.2);
+  border-color: rgba(242, 184, 75, 0.42);
+}
+
+.inquiry-status-in-progress {
+  color: #103a68;
+  background: rgba(47, 128, 237, 0.14);
+  border-color: rgba(47, 128, 237, 0.32);
+}
+
+.inquiry-status-completed {
+  color: #173f24;
+  background: rgba(63, 143, 85, 0.16);
+  border-color: rgba(63, 143, 85, 0.34);
+}
+
+.inquiry-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.inquiry-action-row button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  border: 1px solid rgba(25, 25, 25, 0.1);
+  border-radius: var(--radius);
+  color: var(--charcoal);
+  background: rgba(255, 255, 255, 0.62);
+  cursor: pointer;
+  padding: 10px 12px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.inquiry-action-row button:hover {
+  border-color: rgba(198, 95, 44, 0.32);
+  background: rgba(198, 95, 44, 0.12);
+  transform: translateY(-2px);
+}
+
+.inquiry-action-row .danger-action {
+  color: var(--red);
+}
+
+.recent-activity-item .activity-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: var(--radius);
+  color: var(--off-white);
+  background: var(--gold);
+  padding: 0;
+}
+
+.recent-activity-item .activity-icon svg {
+  font-size: 1.05rem;
+}
+
+.admin-footer {
+  color: #d7d0c5;
+  background:
+    linear-gradient(135deg, rgba(198, 95, 44, 0.14), transparent 38%),
+    #191919;
+  border-top: 1px solid rgba(198, 95, 44, 0.18);
+  padding: 24px 0;
+}
+
+.admin-footer .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.admin-footer strong,
+.admin-footer span {
+  display: block;
+}
+
+.admin-footer strong {
+  color: var(--white);
+}
+
+.admin-footer span {
+  color: #b9b4ab;
+  font-size: 0.9rem;
 }
 
 .page-hero {
@@ -4644,5 +4899,109 @@ select:focus {
   .footer-brand {
     align-items: center;
     font-size: 1.28rem;
+  }
+}
+
+/* Admin dashboard final overrides */
+.admin-project-row {
+  grid-template-columns: 120px minmax(0, 1fr) 70px 112px 150px 44px 44px;
+}
+
+.admin-project-row img {
+  width: 120px;
+  height: 120px;
+}
+
+.status-badge.status-planning {
+  color: #4b3510;
+  background: rgba(242, 184, 75, 0.22);
+  border-color: rgba(242, 184, 75, 0.52);
+}
+
+.status-badge.status-execution,
+.status-badge.status-ongoing {
+  color: #103a68;
+  background: rgba(47, 128, 237, 0.16);
+  border-color: rgba(47, 128, 237, 0.34);
+}
+
+.status-badge.status-completed {
+  color: #173f24;
+  background: rgba(63, 143, 85, 0.18);
+  border-color: rgba(63, 143, 85, 0.36);
+}
+
+.status-badge.status-delayed {
+  color: #6e2118;
+  background: rgba(217, 74, 58, 0.16);
+  border-color: rgba(217, 74, 58, 0.35);
+}
+
+@media (max-width: 1050px) {
+  .admin-project-row {
+    grid-template-columns: 112px minmax(0, 1fr) 64px 104px 140px 44px 44px;
+  }
+
+  .admin-project-row img {
+    width: 112px;
+    height: 112px;
+  }
+}
+
+@media (max-width: 900px) {
+  .admin-project-row {
+    grid-template-columns: 120px minmax(0, 1fr) 70px;
+  }
+
+  .admin-project-row select,
+  .admin-project-row button,
+  .admin-project-row .status-badge {
+    width: 100%;
+  }
+
+  .admin-project-row .status-badge {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 780px) {
+  .admin-action-row {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .admin-profile-card {
+    width: 100%;
+    max-width: none;
+  }
+
+  .inquiry-detail-list,
+  .admin-footer .container {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-footer .container {
+    display: grid;
+    text-align: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .admin-project-row {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-project-row img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .inquiry-detail-list {
+    grid-template-columns: 1fr;
+  }
+
+  .inquiry-action-row button {
+    width: 100%;
   }
 }

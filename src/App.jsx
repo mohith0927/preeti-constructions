@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
+import { Toaster } from 'react-hot-toast'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import Footer from './components/Footer'
 import Navbar from './components/Navbar'
@@ -20,10 +21,12 @@ const pageMotion = {
 
 function App() {
   const location = useLocation()
+  const isAdminRoute = location.pathname.startsWith('/admin')
 
   return (
     <div className="app-shell">
-      <Navbar />
+      <Toaster position="top-right" />
+      {!isAdminRoute && <Navbar />}
       <AnimatePresence mode="wait">
         <motion.main key={location.pathname} {...pageMotion}>
           <Routes location={location}>
@@ -38,7 +41,7 @@ function App() {
           </Routes>
         </motion.main>
       </AnimatePresence>
-      <Footer />
+      {!isAdminRoute && <Footer />}
     </div>
   )
 }
